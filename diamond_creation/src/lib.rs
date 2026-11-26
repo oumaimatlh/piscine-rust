@@ -1,22 +1,43 @@
 pub fn get_diamond(c: char) -> Vec<String> {
-    // if !c.is_alphabetic() && !c.is_uppercase() {
-    //     return 
-    // }
-    let letters: Vec<char> = vec![
-        'A', 'B', 'C', 'D', 'E', 'F', 'G',
-        'H', 'I', 'J', 'K', 'L', 'M', 'N',
-        'O', 'P', 'Q', 'R', 'S', 'T', 'U',
-        'V', 'W', 'X', 'Y', 'Z'
-    ];
+    let mut result: Vec<String> = Vec::new();
 
-    let pos = letters.iter().position(|&x| x == c).unwrap() + 1;
+    let n = (c as u8 - b'A') as usize;
 
-    let height = &pos; 
-    let width = &pos; 
+    for i in 0..=n * 2 {
+        let letter_index = if i <= n {
+            i
+        } else {
+            n * 2 - i
+        };
 
-    for i in 0..height {
-        
+        let letter = (b'A' + letter_index as u8) as char;
+
+        let spaces = n - letter_index;
+
+        let mut line = String::new();
+
+        for _ in 0..spaces {
+            line.push(' ');
+        }
+
+        line.push(letter);
+
+        if letter != 'A' {
+            let inner_spaces = letter_index * 2 - 1;
+
+            for _ in 0..inner_spaces {
+                line.push(' ');
+            }
+
+            line.push(letter);
+        }
+
+        for _ in 0..spaces {
+            line.push(' ');
+        }
+
+        result.push(line);
     }
 
-
+    result
 }
