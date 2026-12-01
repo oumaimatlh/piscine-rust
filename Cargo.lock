@@ -6,8 +6,8 @@ version = 4
 name = "Piscine-Rust"
 version = "0.1.0"
 dependencies = [
- "box_recursion",
  "chrono",
+ "how_many_references",
  "json",
 ]
 
@@ -25,10 +25,6 @@ name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-
-[[package]]
-name = "box_recursion"
-version = "0.1.0"
 
 [[package]]
 name = "bumpalo"
@@ -100,6 +96,10 @@ dependencies = [
  "pin-project-lite",
  "slab",
 ]
+
+[[package]]
+name = "how_many_references"
+version = "0.1.0"
 
 [[package]]
 name = "iana-time-zone"
