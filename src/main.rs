@@ -1,9 +1,24 @@
-use diamond_creation::*;
+use box_recursion::*;
 
 fn main() {
-    println!("{:?}", get_diamond('A'));
-    println!("{:?}", get_diamond('C'));
-    for line in get_diamond('C') {
-        println!("{}", line);
-    }
+    let mut list = WorkEnvironment::new();
+
+    list.add_worker("Marie", "CEO");
+    list.add_worker("Monica", "Manager");
+    list.add_worker("Ana", "Normal Worker");
+    list.add_worker("Alice", "Normal Worker");
+
+    println!("{:#?}", list);
+
+    // println!("{:?}", list.last_worker());
+
+    list.remove_worker();
+    list.remove_worker();
+    list.remove_worker();
+
+    println!("{:?}", list);
+
+    list.remove_worker();
+
+    println!("{:?}", list);
 }
