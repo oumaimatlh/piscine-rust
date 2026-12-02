@@ -7,8 +7,8 @@ name = "Piscine-Rust"
 version = "0.1.0"
 dependencies = [
  "chrono",
+ "drop_the_thread",
  "json",
- "ref_cell",
 ]
 
 [[package]]
@@ -66,6 +66,10 @@ name = "core-foundation-sys"
 version = "0.8.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+
+[[package]]
+name = "drop_the_thread"
+version = "0.1.0"
 
 [[package]]
 name = "find-msvc-tools"
@@ -182,10 +186,6 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
-
-[[package]]
-name = "ref_cell"
-version = "0.1.0"
 
 [[package]]
 name = "rustversion"
