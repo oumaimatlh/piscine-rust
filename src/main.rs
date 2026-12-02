@@ -1,23 +1,27 @@
-use std::rc::Rc;
-use drop_the_thread::*;
+use bowling_score::*;
 
-fn main() {
-    let pool = ThreadPool::new();
-    let (id, thread) = pool.new_thread(String::from("command"));
-    let (id1, thread1) = pool.new_thread(String::from("command1"));
+fn main() -> Result<(), Error> {
+    let mut game = BowlingGame::new();
+    game.roll(0)?; // frame 1
+    game.roll(10)?; // frame 1: spare
+    game.roll(10)?; // frame 2: strike
+    game.roll(5)?; // frame 3
+    game.roll(5)?; // frame 3: spare
+    game.roll(10)?; // frame 4: strike
+    game.roll(10)?; // frame 5: strike
+    game.roll(10)?; // frame 6: strike
+    game.roll(10)?; // frame 7: strike
+    game.roll(10)?; // frame 8: strike
+    game.roll(10)?; // frame 9: strike
+    game.roll(10)?; // frame 10: strike
+    game.roll(2)?; // fill ball 1
+    game.roll(8)?; // fill ball 2
+    println!("{:?}", game.score());
 
-    thread.skill();
-
-    println!("{:?}", (pool.is_dropped(id), id, &pool.drops));
-
-    thread1.skill();
-    println!("{:?}", (pool.is_dropped(id1), id1, &pool.drops));
-
-    let (id2, thread2) = pool.new_thread(String::from("command2"));
-    let thread2 = Rc::new(thread2);
-    let thread2_clone = thread2.clone();
-
-    drop(thread2_clone);
-
-    println!("{:?}", (pool.is_dropped(id2), id2, &pool.drops, Rc::strong_count(&thread2)));
+    let mut perfect_game = BowlingGame::new();
+    for _ in 0..12 {
+        perfect_game.roll(10)?;
+    }
+    println!("{:?}", perfect_game.score());
+    Ok(())
 }
