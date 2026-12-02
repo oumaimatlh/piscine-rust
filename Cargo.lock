@@ -7,8 +7,8 @@ name = "Piscine-Rust"
 version = "0.1.0"
 dependencies = [
  "chrono",
- "how_many_references",
  "json",
+ "ref_cell",
 ]
 
 [[package]]
@@ -98,10 +98,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "how_many_references"
-version = "0.1.0"
-
-[[package]]
 name = "iana-time-zone"
 version = "0.1.65"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -186,6 +182,10 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
+
+[[package]]
+name = "ref_cell"
+version = "0.1.0"
 
 [[package]]
 name = "rustversion"
