@@ -11,7 +11,7 @@ pub struct ThreadPool {
 pub struct Thread<'a>{
     pub pid:usize,
     pub cmd: String,
-    pub parent: RefCell<&'a ThreadPool>,
+    pub parent: &'a ThreadPool,
 }
 
 impl ThreadPool {
@@ -23,10 +23,10 @@ impl ThreadPool {
     }
 
     pub fn new_thread(&self, c: String) -> (usize, Thread) {
-        let thread = Thread {
+        let thread = Thread{
             pid: self.states.borrow().len(),
             cmd:c,
-            parent: RefCell::new(self)
+            parent: self
         };
         self.states.borrow_mut().push(false);
         // println!("{:?}", &thread.parent);
@@ -67,7 +67,7 @@ impl<'a> Thread<'a> {
         Self {
             pid: p,
             cmd: c, 
-            parent: RefCell::new(t)
+            parent: t
         }
     }
 
@@ -77,6 +77,6 @@ impl<'a> Thread<'a> {
 }
 impl<'a> Drop for Thread<'a> {
     fn drop(&mut self) {
-        self.parent.borrow().drop_thread(self.pid)
+        self.parent.drop_thread(self.pid)
     }
 }
