@@ -7,7 +7,7 @@ name = "Piscine-Rust"
 version = "0.1.0"
 dependencies = [
  "chrono",
- "drop_the_thread",
+ "generics",
  "json",
 ]
 
@@ -100,6 +100,10 @@ dependencies = [
  "pin-project-lite",
  "slab",
 ]
+
+[[package]]
+name = "generics"
+version = "0.1.0"
 
 [[package]]
 name = "iana-time-zone"
